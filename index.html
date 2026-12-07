@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Лабораторная работа № 7. Простые скрипты JavaScript. Вариант 1.">
+  <meta name="theme-color" content="#344b55">
+  <title>Лабораторная работа № 7 | Вариант 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Лабораторная работа № 7">
+        <span class="brand-mark" aria-hidden="true">JS</span>
+        <span>Практика JavaScript</span>
+      </a>
+      <span class="variant-badge">Вариант 1</span>
+    </header>
+
+    <section class="intro" id="top">
+      <p class="eyebrow"><span class="dot"></span> Лабораторная работа № 7</p>
+      <h1>Простые <em>скрипты</em></h1>
+      <p class="intro-text">Семь заданий по JavaScript для варианта 1: числа, строки, булевы значения, объекты и массивы.</p>
+      <div class="intro-meta">
+        <span>01 · Числа</span><span>02 · Строки</span><span>03 · Логика</span><span>04 · Объекты</span>
+        <span>05 · Массивы</span><span>06 · forEach</span><span>07 · map</span>
+      </div>
+    </section>
+
+    <section class="tasks" aria-labelledby="tasks-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">Основное задание</p>
+          <h2 id="tasks-title">Мои задания</h2>
+        </div>
+        <p class="section-note">Заполни поля и нажми «Выполнить». Результат появится под формой.</p>
+      </div>
+
+      <div class="task-grid">
+        <article class="task-card" data-task="percentage">
+          <div class="task-top"><span class="task-no">01</span><span class="task-kind">Числа · задание 5</span></div>
+          <h3>Подсчёт процента</h3>
+          <p class="task-desc">Функция вычисляет, сколько составляет заданный процент от исходного числа.</p>
+          <code class="signature">percentage(total, percent)</code>
+          <form class="task-form">
+            <label>Исходное число<input name="total" type="number" step="any" value="240" required></label>
+            <label>Процент<input name="percent" type="number" step="any" value="15" required></label>
+            <button type="submit">Выполнить</button>
+          </form>
+          <pre class="result" aria-live="polite">Результат появится здесь.</pre>
+          <details><summary>Показать код функции</summary><pre class="code"><code>function percentage(total, percent) {
+  return total * percent / 100;
+}</code></pre></details>
+        </article>
+
+        <article class="task-card" data-task="contains">
+          <div class="task-top"><span class="task-no">02</span><span class="task-kind">Строки · задание 3</span></div>
+          <h3>Проверка вхождения подстроки</h3>
+          <p class="task-desc">Функция проверяет, содержит ли исходная строка указанную подстроку.</p>
+          <code class="signature">contains(str, subStr)</code>
+          <form class="task-form">
+            <label>Исходная строка<input name="str" type="text" value="Booking confirmation" required></label>
+            <label>Что найти<input name="subStr" type="text" value="confirmation" required></label>
+            <button type="submit">Выполнить</button>
+          </form>
+          <pre class="result" aria-live="polite">Результат появится здесь.</pre>
+          <details><summary>Показать код функции</summary><pre class="code"><code>function contains(str, subStr) {
+  return str.includes(subStr);
+}</code></pre></details>
+        </article>
+
+        <article class="task-card" data-task="andNot">
+          <div class="task-top"><span class="task-no">03</span><span class="task-kind">Булевы значения · задание 1</span></div>
+          <h3>Логическое «И НЕ»</h3>
+          <p class="task-desc">Функция возвращает результат операции AND NOT для двух булевых значений.</p>
+          <code class="signature">andNot(a, b)</code>
+          <form class="task-form">
+            <label>Значение a<select name="a"><option value="true" selected>true</option><option value="false">false</option></select></label>
+            <label>Значение b<select name="b"><option value="false" selected>false</option><option value="true">true</option></select></label>
+            <button type="submit">Выполнить</button>
+          </form>
+          <pre class="result" aria-live="polite">Результат появится здесь.</pre>
+          <details><summary>Показать код функции</summary><pre class="code"><code>function andNot(a, b) {
+  return a && !b;
+}</code></pre></details>
+        </article>
+
+        <article class="task-card" data-task="removeKey">
+          <div class="task-top"><span class="task-no">04</span><span class="task-kind">Объекты · задание 4</span></div>
+          <h3>Удаление свойства объекта</h3>
+          <p class="task-desc">Функция удаляет из объекта свойство с указанным ключом и возвращает обновлённый объект.</p>
+          <code class="signature">removeKey(obj, key)</code>
+          <form class="task-form">
+            <label class="wide">Объект в формате JSON<textarea name="obj" rows="3" required>{"hotel":"Minsk Plaza","rooms":120,"city":"Minsk"}</textarea></label>
+            <label>Название свойства<input name="key" type="text" value="rooms" required></label>
+            <button type="submit">Выполнить</button>
+          </form>
+          <pre class="result" aria-live="polite">Результат появится здесь.</pre>
+          <details><summary>Показать код функции</summary><pre class="code"><code>function removeKey(obj, key) {
+  delete obj[key];
+  return obj;
+}</code></pre></details>
+        </article>
+
+        <article class="task-card" data-task="getLength">
+          <div class="task-top"><span class="task-no">05</span><span class="task-kind">Массивы · задание 3</span></div>
+          <h3>Длина массива</h3>
+          <p class="task-desc">Функция возвращает количество элементов в массиве.</p>
+          <code class="signature">getLength(array)</code>
+          <form class="task-form">
+            <label class="wide">Массив в формате JSON<textarea name="array" rows="3" required>["Minsk", "Brest", "Grodno"]</textarea></label>
+            <button type="submit">Выполнить</button>
+          </form>
+          <pre class="result" aria-live="polite">Результат появится здесь.</pre>
+          <details><summary>Показать код функции</summary><pre class="code"><code>function getLength(array) {
+  return array.length;
+}</code></pre></details>
+        </article>
+
+        <article class="task-card" data-task="sumArray">
+          <div class="task-top"><span class="task-no">06</span><span class="task-kind">forEach · задание 2</span></div>
+          <h3>Сумма чисел массива</h3>
+          <p class="task-desc">Функция проходит по элементам массива с помощью forEach и считает их сумму.</p>
+          <code class="signature">sumArray(array)</code>
+          <form class="task-form">
+            <label class="wide">Массив чисел в формате JSON<textarea name="array" rows="3" required>[120, 80, 45, 55]</textarea></label>
+            <button type="submit">Выполнить</button>
+          </form>
+          <pre class="result" aria-live="polite">Результат появится здесь.</pre>
+          <details><summary>Показать код функции</summary><pre class="code"><code>function sumArray(array) {
+  let sum = 0;
+  array.forEach(function (number) {
+    sum += number;
+  });
+  return sum;
+}</code></pre></details>
+        </article>
+
+        <article class="task-card" data-task="addPrefix">
+          <div class="task-top"><span class="task-no">07</span><span class="task-kind">map · задание 4</span></div>
+          <h3>Добавление префикса к строкам</h3>
+          <p class="task-desc">Функция возвращает новый массив строк, добавляя выбранный префикс к каждому элементу.</p>
+          <code class="signature">addPrefix(array, prefix)</code>
+          <form class="task-form">
+            <label class="wide">Массив строк в формате JSON<textarea name="array" rows="3" required>["Minsk", "Brest", "Grodno"]</textarea></label>
+            <label>Префикс<input name="prefix" type="text" value="Hotel: " required></label>
+            <button type="submit">Выполнить</button>
+          </form>
+          <pre class="result" aria-live="polite">Результат появится здесь.</pre>
+          <details><summary>Показать код функции</summary><pre class="code"><code>function addPrefix(array, prefix) {
+  return array.map(function (item) {
+    return prefix + item;
+  });
+}</code></pre></details>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer"><span>Лабораторная работа № 7</span><span>JavaScript · Вариант 1</span></footer>
+  </main>
+
+  <script>
+    // Числа · задание 5
+    function percentage(total, percent) {
+      return total * percent / 100;
+    }
+    // Строки · задание 3
+    function contains(str, subStr) {
+      return str.includes(subStr);
+    }
+    // Булевы значения · задание 1
+    function andNot(a, b) {
+      return a && !b;
+    }
+    // Объекты · задание 4
+    function removeKey(obj, key) {
+      delete obj[key];
+      return obj;
+    }
+    // Массивы · задание 3
+    function getLength(array) {
+      return array.length;
+    }
+    // forEach · задание 2
+    function sumArray(array) {
+      let sum = 0;
+      array.forEach(function (number) {
+        sum += number;
+      });
+      return sum;
+    }
+    // map · задание 4
+    function addPrefix(array, prefix) {
+      return array.map(function (item) {
+        return prefix + item;
+      });
+    }
+
+    function showValue(value) {
+      return typeof value === 'string' ? value : JSON.stringify(value, null, 2);
+    }
+    function parseJsonField(form, name, mustBeArray) {
+      let value;
+      try {
+        value = JSON.parse(form.elements[name].value);
+      } catch (error) {
+        throw new Error('Проверьте JSON: используйте двойные кавычки и корректный формат.');
+      }
+      if (mustBeArray && !Array.isArray(value)) {
+        throw new Error('Здесь нужно указать массив в квадратных скобках [].');
+      }
+      return value;
+    }
+    function isNumberArray(array) {
+      return array.every(value => typeof value === 'number' && Number.isFinite(value));
+    }
+    function runTask(card, form) {
+      const get = name => form.elements[name].value;
+      switch (card.dataset.task) {
+        case 'percentage': {
+          const total = Number(get('total'));
+          const percent = Number(get('percent'));
+          if (!Number.isFinite(total) || !Number.isFinite(percent)) throw new Error('Введите корректные числа.');
+          return percentage(total, percent);
+        }
+        case 'contains':
+          return contains(get('str'), get('subStr'));
+        case 'andNot':
+          return andNot(get('a') === 'true', get('b') === 'true');
+        case 'removeKey': {
+          const obj = parseJsonField(form, 'obj', false);
+          if (obj === null || typeof obj !== 'object' || Array.isArray(obj)) throw new Error('Нужно указать JSON-объект в фигурных скобках.');
+          return removeKey(obj, get('key'));
+        }
+        case 'getLength': {
+          const array = parseJsonField(form, 'array', true);
+          return getLength(array);
+        }
+        case 'sumArray': {
+          const array = parseJsonField(form, 'array', true);
+          if (!isNumberArray(array)) throw new Error('Все элементы массива должны быть числами.');
+          return sumArray(array);
+        }
+        case 'addPrefix': {
+          const array = parseJsonField(form, 'array', true);
+          if (!array.every(item => typeof item === 'string')) throw new Error('Все элементы массива должны быть строками.');
+          return addPrefix(array, get('prefix'));
+        }
+        default:
+          throw new Error('Неизвестное задание.');
+      }
+    }
+    document.querySelectorAll('.task-card').forEach(card => {
+      const form = card.querySelector('form');
+      const result = card.querySelector('.result');
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        try {
+          result.textContent = showValue(runTask(card, form));
+          result.classList.remove('error');
+          result.classList.add('success');
+        } catch (error) {
+          result.textContent = error.message || 'Не удалось выполнить задание.';
+          result.classList.remove('success');
+          result.classList.add('error');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
